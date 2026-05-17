@@ -1,0 +1,47 @@
+# configs/studies/datareduction_noise.yaml
+#
+# Paper-reproducing learning-curve configuration for the NSD surrogate
+# (me_sensor.noise.learning_curve). Mirrors the argparse defaults in
+# src/me_sensor/noise/learning_curve.py.
+
+# --- Inputs -----------------------------------------------------
+input_csv: data/fit_1overf_curves.csv
+output_root: outputs/learn_study/noise
+run_name: ""
+
+# --- Dataset ----------------------------------------------------
+delimiter: ";"
+target_column: fit_selected_v_per_sqrt_hz
+
+# --- Splits -----------------------------------------------------
+split_mode: row
+group_cols: "variant,voltage_idx"
+train_ratio: 0.80
+val_ratio: 0.10
+test_ratio: 0.10
+# exclude_variants: null
+# test_only_variants: null
+required_test_operating_points: "0.075:0.005,0.075:0.075,0.075:0.25,0.075:0.35,0.1:0.4,0.125:0.1,0.175:0.01,0.175:0.05,0.175:0.2"
+
+# --- Study grid -------------------------------------------------
+fractions: "0.05,0.25,0.50,0.75,1.0"
+repeats: 10              # 10 random subsets per fraction -> mean +/- std
+seed: 42
+
+# --- Model + optimiser -----------------------------------------
+hidden_layers: "256,256,256"
+batch_size: 128
+epochs: 2000             # note: lower than noise/default.yaml (5000)
+                         # because each learning-curve point is re-trained
+                         # repeats × fractions = 50 times.
+lr: 1.0e-3
+lr_reduce_factor: 0.5
+lr_reduce_patience: 10
+lr_reduce_min_lr: 1.0e-6
+patience: 30
+min_delta: 1.0e-6
+log_every: 50            # less verbose than training (hits run dir 50× more often)
+log_target: true
+
+# --- Compute ---------------------------------------------------
+device: auto

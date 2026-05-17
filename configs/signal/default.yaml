@@ -1,0 +1,45 @@
+# configs/signal/default.yaml
+#
+# Paper-reproducing configuration for the signal amplitude surrogate
+# (me_sensor.signal.train). Mirrors the argparse defaults declared in
+# src/me_sensor/signal/train.py.
+
+# --- Dataset ----------------------------------------------------
+data_path: data/signal_training_data.csv
+output_dir: outputs/signal
+round_decimals: 3
+
+# --- Splits -----------------------------------------------------
+# StratifiedShuffleSplit across voltage bins.
+test_size: 0.11
+val_size: 0.15
+
+# --- Seed -------------------------------------------------------
+seed: 42
+
+# --- Feature transform -----------------------------------------
+poly_degree: 1           # 1 = identity, >1 = polynomial features
+scale_target: true
+
+# --- Optimisation ----------------------------------------------
+epochs: 5000
+batch_size: 64
+earlystop_patience: 20
+verbose: 1
+
+# --- Loss -------------------------------------------------------
+loss: huber              # Huber delta=0.75 is the paper's choice
+huber_delta: 0.75
+
+# --- Learning-rate schedule ------------------------------------
+lr_mode: fixed           # "fixed" or "reduce" (ReduceLROnPlateau)
+start_lr: 1.0e-3
+reduce_factor: 0.5
+reduce_patience: 8
+reduce_min_lr: 1.0e-6
+reduce_cooldown: 2
+reduce_min_delta: 1.0e-6
+
+# --- Sample weighting (boosts low-excitation rows) -------------
+volt_weight_values: "0.005,0.01"
+volt_weight_factor: 17.5

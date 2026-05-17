@@ -1,0 +1,53 @@
+# =============================================================================
+# me-sensor-ai-surrogates -- .gitattributes
+#
+# Normalize line endings so the repository behaves identically on Windows,
+# macOS, and Linux. Text files are stored with LF in the repository and
+# checked out with the platform-native convention.
+# =============================================================================
+
+# Default: treat as text with automatic LF normalization on commit.
+* text=auto eol=lf
+
+# Explicit text types (defensive -- shields against misdetection).
+*.py      text eol=lf diff=python
+*.md      text eol=lf
+*.txt     text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.json    text eol=lf
+*.toml    text eol=lf
+*.cfg     text eol=lf
+*.ini     text eol=lf
+*.cff     text eol=lf
+*.csv     text eol=lf
+
+# Shell / CLI scripts: must remain LF on all platforms.
+*.sh      text eol=lf
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Binary files: never diff, never munge line endings.
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.svg     binary
+*.eps     binary
+*.zip     binary
+*.gz      binary
+*.tar     binary
+*.npz     binary
+*.npy     binary
+*.pt      binary
+*.pth     binary
+*.ckpt    binary
+*.onnx    binary
+*.h5      binary
+*.hdf5    binary
+*.pkl     binary
+*.joblib  binary
+*.mat     binary

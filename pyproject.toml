@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "me-sensor-ai-surrogates"
+version = "1.0.0"
+description = "Reference ANN surrogates (admittance, signal, NSD) and LOD/optimisation applications for the ΔE-effect magnetoelectric magnetic field sensor paper."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Ari Abdulwahed Ahmad" },
+    { name = "Elizaveta Spetzler" },
+    { name = "Patrick Wiegand" },
+    { name = "Martin Ziegler" },
+    { name = "Robert Rieger" },
+    { name = "Jeffrey McCord" },
+    { name = "Benjamin Spetzler" },
+]
+keywords = [
+    "magnetoelectric sensor",
+    "delta-E effect",
+    "neural network surrogate",
+    "limit of detection",
+    "NSGA-II",
+    "Pareto optimisation",
+    "reproducibility",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+# Runtime dependencies.
+#
+# Two deep-learning frameworks ship side-by-side: TensorFlow for
+# admittance + signal, PyTorch for noise + LOD. Version floors are
+# chosen against the paper's training environment; upper bounds are left
+# open so the CPU-only wheels keep working on future minor releases.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "tensorflow>=2.13,<3",
+    "torch>=2.0",
+    "pymoo>=0.6",
+    "PyYAML>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ari-Ahmad/ai_driven_modeling_me_sensors"
+Documentation = "https://github.com/Ari-Ahmad/ai_driven_modeling_me_sensors/tree/main/docs"
+Issues = "https://github.com/Ari-Ahmad/ai_driven_modeling_me_sensors/issues"
+
+# Console entry points. ``rebuild_all.py`` stays as a file-based
+# script under ``scripts/`` rather than a package module because it
+# is a subprocess orchestrator that would read oddly inside the
+# package.
+[project.scripts]
+me-sensor-lod-plot                   = "me_sensor.lod.plot:main"
+me-sensor-app1-global-optimum        = "me_sensor.applications.global_opt:main"
+me-sensor-app2-constrained           = "me_sensor.applications.constrained:main"
+me-sensor-app3-pareto                = "me_sensor.applications.pareto_nsga2:main"
+me-sensor-learning-curve             = "me_sensor.studies.learning_curve:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["me_sensor*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+me_sensor = ["py.typed"]

@@ -1,0 +1,29 @@
+# configs/studies/datareduction_admittance.yaml
+#
+# Paper-reproducing learning-curve configuration for the admittance surrogate
+# (me_sensor.admittance.learning_curve). Mirrors the argparse defaults
+# declared in src/me_sensor/admittance/learning_curve.py.
+
+# --- Seed -----------------------------------------------------
+seed: 42
+
+# --- Architecture selection ----------------------------------
+# The learning-curve runner can sweep multiple (depth x width)
+# combinations; the paper uses a single 3-layer by 32-unit config.
+top_combos: "3x32"
+
+# --- Study grid ----------------------------------------------
+fractions: "0.05,0.25,0.50,0.75,1.0"
+repeats: 10
+
+# --- Optimisation -------------------------------------------
+max_epochs: 2000
+patience: 20
+batch_size: 128
+
+# --- Splits -------------------------------------------------
+test_size: 0.25
+val_size: 0.25
+
+# --- Model --------------------------------------------------
+activation: tanh

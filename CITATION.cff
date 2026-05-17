@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the accompanying paper.
+type: software
+title: "me-sensor-ai-surrogates"
+abstract: >-
+  Reference ANN surrogates (admittance, signal, and noise-spectral-density)
+  and LOD / optimisation applications for the paper "AI-Driven Modeling of
+  Modulated Magnetoelectric Magnetic Field Sensors" on a ΔE-effect
+  magnetoelectric sensor operated in the second bending mode.
+authors:
+  - family-names: "Ahmad"
+    given-names: "Ari Abdulwahed"
+  - family-names: "Spetzler"
+    given-names: "Elizaveta"
+  - family-names: "Wiegand"
+    given-names: "Patrick"
+  - family-names: "Ziegler"
+    given-names: "Martin"
+  - family-names: "Rieger"
+    given-names: "Robert"
+  - family-names: "McCord"
+    given-names: "Jeffrey"
+  - family-names: "Spetzler"
+    given-names: "Benjamin"
+keywords:
+  - "magnetoelectric sensor"
+  - "delta-E effect"
+  - "neural network surrogate"
+  - "limit of detection"
+  - "NSGA-II"
+  - "Pareto optimisation"
+  - "reproducibility"
+license: MIT
+repository-code: "https://github.com/Ari-Ahmad/ai_driven_modeling_me_sensors"
+# Snapshot identifier of the public release accompanying the paper.
+version: "ai-driven-modeling-of-me-sensors-data-availability"
+date-released: 2026-05-18
+preferred-citation:
+  type: article
+  title: "AI-Driven Modeling of Modulated Magnetoelectric Magnetic Field Sensors"
+  authors:
+    - family-names: "Ahmad"
+      given-names: "Ari Abdulwahed"
+    - family-names: "Spetzler"
+      given-names: "Elizaveta"
+    - family-names: "Wiegand"
+      given-names: "Patrick"
+    - family-names: "Ziegler"
+      given-names: "Martin"
+    - family-names: "Rieger"
+      given-names: "Robert"
+    - family-names: "McCord"
+      given-names: "Jeffrey"
+    - family-names: "Spetzler"
+      given-names: "Benjamin"
+  year: 2026
+  # journal: ""    # populated on acceptance
+  # volume: ""
+  # issue: ""
+  # doi: ""

@@ -1,0 +1,21 @@
+# configs/admittance/default.yaml
+#
+# Paper-reproducing configuration for the admittance surrogate
+# (me_sensor.admittance.train). Mirrors the argparse defaults declared
+# in src/me_sensor/admittance/train.py.
+
+# --- Dataset ---------------------------------------------------
+data_path: data/admittance_curves.csv
+output_dir: outputs/admittance
+
+# --- Seed ------------------------------------------------------
+seed: 42
+
+# --- Splits ----------------------------------------------------
+test_size: 0.25          # fraction of full dataset held out as test
+val_split: 0.25          # fraction of training data reserved for validation
+
+# --- Optimisation ---------------------------------------------
+max_epochs: 2000
+patience: 20             # early stopping patience (epochs)
+batch_size: 128

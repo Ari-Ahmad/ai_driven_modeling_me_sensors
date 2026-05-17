@@ -1,0 +1,35 @@
+# configs/studies/datareduction_signal.yaml
+#
+# Paper-reproducing learning-curve configuration for the signal surrogate
+# (me_sensor.signal.learning_curve). Mirrors the argparse defaults
+# declared in src/me_sensor/signal/learning_curve.py.
+
+# --- Inputs ----------------------------------------------------
+input_csv: data/signal_training_data.csv
+out_root: outputs/learn_study/signal
+# run_dir: null
+# run_name: null
+new_run: false
+
+# --- Study grid -----------------------------------------------
+fractions: [0.05, 0.25, 0.5, 0.75, 1.0]
+n_repeats: 10
+seed: 42
+
+# --- Splits ---------------------------------------------------
+test_size: 0.11
+val_size: 0.15
+# test_indices: null
+
+# --- Optimisation --------------------------------------------
+epochs: 2000
+batch_size: 64
+earlystop_patience: 15
+start_lr: 1.0e-3
+
+# --- Loss -----------------------------------------------------
+huber_delta: 0.75
+
+# --- Reporting ------------------------------------------------
+save_per_run_artifacts: false
+save_test_predictions: false

@@ -1,0 +1,52 @@
+# configs/lod/default.yaml
+#
+# Paper-reproducing configuration for the minimum-LOD optimiser
+# (me_sensor.lod.plot).
+#
+# Every value below mirrors the corresponding argparse default in
+# src/me_sensor/lod/plot.py::_build_parser. The argparse defaults are
+# authoritative -- this file is a declarative snapshot plus
+# justification comments. Changing a value here does not change the
+# paper configuration; it changes what a `--config` invocation layers
+# on top of the argparse defaults.
+
+# --- Inputs ------------------------------------------------------
+# Leave checkpoint paths unset so the ``_default_noise_ckpt`` /
+# ``_default_old_signal_runs_root`` resolvers pick the shipped
+# artifacts. Set an explicit path to run against a re-trained
+# surrogate.
+# noise_ckpt: artifacts/noise/latest.pt
+# signal_ckpt: artifacts/signal/latest.pt
+# signal_runs_root: artifacts/signal/ai2026_runs
+# signal_run_name: run_20260227_140454_seed42
+
+# --- Output root -------------------------------------------------
+# out_dir: outputs/lod_torch_mlp
+
+# --- Physical parameters (Section II.C, Eq. 2 in the paper) -----
+f_noise_hz: 5.0          # test-signal frequency f_ac (Hz)
+b_ac_t: 500.0e-9         # AC magnetic-field amplitude B_ac (Tesla)
+eps: 1.0e-15             # numerical floor to keep LOD denominator > 0
+
+# --- Bias-transform policies ------------------------------------
+# These flags encode the sign convention the pre-trained surrogates
+# were trained with. Changing them silently retrains a different
+# model.
+noise_bias_mode: neg_abs
+signal_bias_mode: abs
+
+# --- Operating-point window (optimisation bounds) ---------------
+bias_min: 0.075          # B0 lower bound, mT
+bias_max: 0.175          # B0 upper bound, mT
+volt_min: 0.005          # u_ex lower bound, V
+volt_max: 0.45           # u_ex upper bound, V
+
+# --- Global optimiser (differential_evolution + L-BFGS-B polish)
+de_popsize: 15
+de_maxiter: 200
+de_seed: 1234            # fixed seed for the optimiser so the annotated minimum is reproducible
+no_polish: false
+
+# --- Compute ----------------------------------------------------
+device: auto             # choose cuda when available, else cpu
+batch_size: 4096

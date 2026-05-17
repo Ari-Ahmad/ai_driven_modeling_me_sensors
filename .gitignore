@@ -1,0 +1,100 @@
+# =============================================================================
+# me-sensor-ai-surrogates -- .gitignore
+#
+# Policy:
+#   - Source code, configs, documentation, tracked data: tracked.
+#   - Training/analysis runs, caches, environments, editor state: ignored.
+#   - Model checkpoints and large binary outputs: ignored and
+#     regenerated locally via the commands in docs/REPRODUCIBILITY.md.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.Python
+
+# -----------------------------------------------------------------------------
+# Virtual environments
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# -----------------------------------------------------------------------------
+# Tooling caches
+# -----------------------------------------------------------------------------
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# -----------------------------------------------------------------------------
+# Jupyter / notebooks
+# -----------------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# -----------------------------------------------------------------------------
+# Run outputs (regenerated locally, not versioned)
+# -----------------------------------------------------------------------------
+outputs/
+runs/
+logs/
+wandb/
+mlruns/
+
+# -----------------------------------------------------------------------------
+# Model checkpoints and large binary artifacts (regenerated locally)
+# -----------------------------------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+
+# -----------------------------------------------------------------------------
+# Generated figures (regenerated locally from the reproduction pipeline)
+# -----------------------------------------------------------------------------
+*.pdf
+*.svg
+*.eps
+
+# -----------------------------------------------------------------------------
+# OS / editor / IDE
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------------------------------
+# Secrets (defense in depth -- no secrets expected in this repo)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
