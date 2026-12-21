@@ -347,10 +347,10 @@ def lod_from_signal_noise(
     become NaN rather than blowing up; the ``eps`` clip on the
     denominator only prevents the division itself from producing inf.
     """
-    denom = np.maximum(np.abs(signal_v), float(eps))
-    lod = (noise_v_per_sqrt_hz * float(b_ac_t) / denom) * 1e9
-    lod[np.abs(signal_v) < float(eps)] = np.nan
-    return lod
+    sig_abs = np.abs(np.asarray(signal_v, dtype=float))
+    denom = np.maximum(sig_abs, float(eps))
+    lod = (np.asarray(noise_v_per_sqrt_hz, dtype=float) * float(b_ac_t) / denom) * 1e9
+    return np.where(sig_abs < float(eps), np.nan, lod)
 
 
 def evaluate_lod_grid(
