@@ -133,8 +133,9 @@ def _types_by_dest(parser: argparse.ArgumentParser) -> dict[str, type | None]:
     for action in parser._actions:
         if action.dest in (argparse.SUPPRESS, "help"):
             continue
-        if isinstance(action, argparse._StoreTrueAction) or isinstance(
-            action, argparse._StoreFalseAction
+        if isinstance(
+            action,
+            (argparse._StoreTrueAction, argparse._StoreFalseAction, argparse.BooleanOptionalAction),
         ):
             out[action.dest] = bool
         else:
@@ -176,6 +177,8 @@ def _coerce_config_value(val: Any, target_type: type | None) -> Any:
     """
     if target_type is None or target_type is str:
         return val
+    if target_type is int and isinstance(val, bool):
+        raise ConfigError(f"cannot coerce bool {val!r} to int")
     if isinstance(val, target_type):
         return val
     if target_type is Path and isinstance(val, str):
@@ -191,6 +194,7 @@ def _coerce_config_value(val: Any, target_type: type | None) -> Any:
             return True
         if low in {"false", "no", "0"}:
             return False
+        raise ConfigError(f"cannot coerce {val!r} to bool")
     return val
 
 
