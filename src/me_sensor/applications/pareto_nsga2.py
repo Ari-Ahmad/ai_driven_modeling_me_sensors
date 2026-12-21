@@ -188,9 +188,15 @@ def compute_cost(
     lod_nadir: float,
 ) -> np.ndarray:
     """``(LOD/lod_nadir)^2 + ((signal_max-|S|)/signal_max)^2`` -- beide Terme auf [0, 1]."""
-    term_lod = (np.asarray(lod, dtype=float) / float(lod_nadir)) ** 2
+    sig_ref = float(signal_max)
+    lod_ref = float(lod_nadir)
+    if not np.isfinite(sig_ref) or sig_ref <= 0.0:
+        raise ValueError(f"signal_max must be finite and > 0, got {signal_max!r}")
+    if not np.isfinite(lod_ref) or lod_ref <= 0.0:
+        raise ValueError(f"lod_nadir must be finite and > 0, got {lod_nadir!r}")
+    term_lod = (np.asarray(lod, dtype=float) / lod_ref) ** 2
     term_sig = (
-        (float(signal_max) - np.abs(np.asarray(signal_abs, dtype=float))) / float(signal_max)
+        (sig_ref - np.abs(np.asarray(signal_abs, dtype=float))) / sig_ref
     ) ** 2
     return term_lod + term_sig
 
@@ -553,8 +559,10 @@ def main() -> None:
     nsga2_elapsed = float(time.time() - t0)
     print(f"\n         NSGA-II finished in {nsga2_elapsed:.1f} s")
 
-    X = result.X
-    F = result.F
+    if result.X is None or result.F is None:
+        raise RuntimeError("NSGA-II did not return any Pareto-optimal solutions.")
+    X = np.atleast_2d(result.X)
+    F = np.atleast_2d(result.F)
     bias_front = X[:, 0]
     voltage_front = X[:, 1]
     lod_front = F[:, 0]
