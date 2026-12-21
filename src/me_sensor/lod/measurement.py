@@ -150,14 +150,16 @@ def sigma_lod_taylor(
     The sign of the mixed term is written as ``+ 2·dN·dA·cov`` below
     because ``d_l_d_a = −NSD·B_ac / A^2`` already carries the minus.
     """
-    eps = np.finfo(float).tiny
-    a_mu = np.maximum(np.abs(sig_mean), eps)
+    eps = 1e-15
+    a_abs = np.abs(np.asarray(sig_mean, dtype=float))
+    valid = a_abs > eps
+    a_mu = np.where(valid, a_abs, 1.0)
     d_l_d_n = b_ac_t / a_mu
-    d_l_d_a = -(noi_mean * b_ac_t) / np.maximum(sig_mean**2, eps)
+    d_l_d_a = -(noi_mean * b_ac_t) / (a_mu * a_mu)
     var_l = (
         (d_l_d_n**2) * (noi_std**2) + (d_l_d_a**2) * (sig_std**2) + 2.0 * d_l_d_n * d_l_d_a * cov_sn
     )
-    return np.sqrt(np.maximum(var_l, 0.0))
+    return np.where(valid, np.sqrt(np.maximum(var_l, 0.0)), np.nan)
 
 
 def sigma_lod_taylor_scalar(
@@ -171,7 +173,7 @@ def sigma_lod_taylor_scalar(
     ``plot_vs_voltage_error`` where repeats are iterated voltage by
     voltage.
     """
-    eps = np.finfo(float).tiny
+    eps = 1e-15
     n = int(min(len(signal_vals), len(noise_vals)))
     if n <= 0:
         return float("nan"), float("nan")
@@ -185,8 +187,11 @@ def sigma_lod_taylor_scalar(
     var_n = float(np.var(nsd, ddof=0))
     cov_an = float(np.cov(a, nsd, ddof=0)[0, 1]) if n >= 2 else 0.0
 
-    d_l_d_n = b_ac_t / max(abs(mu_a), eps)
-    d_l_d_a = -(mu_n * b_ac_t) / max(mu_a * mu_a, eps)
+    if abs(mu_a) <= eps:
+        return float("nan"), cov_an
+
+    d_l_d_n = b_ac_t / abs(mu_a)
+    d_l_d_a = -(mu_n * b_ac_t) / (mu_a * mu_a)
 
     var_l = (d_l_d_n**2) * var_n + (d_l_d_a**2) * var_a + 2.0 * d_l_d_n * d_l_d_a * cov_an
     sigma_l = float(np.sqrt(max(var_l, 0.0)))
